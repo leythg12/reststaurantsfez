@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurants Fez – The Definitive Dining Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #c9a84c; --gold-light: #e8d08a; --sand: #f5ede0;
+      --terracotta: #b5521b; --deep: #1a1208; --ink: #2c2015;
+      --mist: #f9f4ec; --border: rgba(201,168,76,0.25);
+      --teal: #2a7a8a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; font-weight: 300; background: var(--mist); color: var(--ink); overflow-x: hidden; }
+
+    /* HERO */
+    .hero { position: relative; height: 100vh; min-height: 620px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--deep); overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 80%, rgba(181,82,27,.18) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 20% 10%, rgba(201,168,76,.10) 0%, transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60Z' fill='none' stroke='%23c9a84c' stroke-width='.3' stroke-opacity='.08'/%3E%3Ccircle cx='60' cy='60' r='30' fill='none' stroke='%23c9a84c' stroke-width='.3' stroke-opacity='.06'/%3E%3C/svg%3E") center/120px 120px; }
+    .hero-ornament { position: absolute; width: 340px; height: 340px; border: 1px solid rgba(201,168,76,.15); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse 6s ease-in-out infinite; }
+    .hero-ornament::before { content:''; position:absolute; inset:20px; border:1px solid rgba(201,168,76,.10); border-radius:50%; }
+    @keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.6} 50%{transform:translate(-50%,-50%) scale(1.04);opacity:1} }
+    .hero-eyebrow { font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .35em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.6rem; position: relative; animation: fadeUp .9s ease both; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(3.2rem, 9vw, 7rem); line-height: 1; color: #fff; position: relative; animation: fadeUp .9s .15s ease both; }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub { margin-top: 1.6rem; font-size: .9rem; letter-spacing: .12em; color: rgba(255,255,255,.45); position: relative; animation: fadeUp .9s .3s ease both; }
+    .hero-scroll { position: absolute; bottom: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; color: rgba(255,255,255,.3); font-size: .65rem; letter-spacing: .2em; animation: fadeUp .9s .5s ease both; }
+    .hero-scroll span { display:block; width:1px; height:40px; background:linear-gradient(to bottom, rgba(201,168,76,.5), transparent); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(26,18,8,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; height: 58px; }
+    .nav-brand { font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .25em; color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: .72rem; letter-spacing: .15em; color: rgba(255,255,255,.5); text-decoration: none; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* INTRO */
+    .intro { max-width: 760px; margin: 6rem auto; padding: 0 2rem; text-align: center; }
+    .section-label { font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .35em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.2rem; display: block; }
+    .intro h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1.6rem; }
+    .intro p { font-size: .95rem; line-height: 1.9; color: #5a4a35; }
+    .divider { display: flex; align-items: center; gap: 1rem; margin: 4rem auto; max-width: 240px; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: var(--border); }
+
+    /* FEATURED HERO CARDS */
+    .featured-label { text-align: center; padding: 0 2rem; margin-bottom: 1rem; }
+    .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; max-width: 1200px; margin: 0 auto 1.5px; }
+    .featured-card { position: relative; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; background: var(--deep); }
+    .featured-card .card-visual { position:absolute; inset:0; transition: transform .7s cubic-bezier(.25,.46,.45,.94); }
+    .featured-card:hover .card-visual { transform: scale(1.04); }
+
+    .visual-gayza { background: radial-gradient(ellipse 70% 50% at 30% 70%, #7a3010 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 80% 20%, #c9a84c33 0%, transparent 50%), linear-gradient(135deg, #2a1505 0%, #5c2e12 40%, #1a0a02 100%); }
+    .visual-gayza::after { content:''; position:absolute; inset:0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpolygon points='40,5 75,22 75,58 40,75 5,58 5,22' fill='none' stroke='%23c9a84c' stroke-width='.5' stroke-opacity='.2'/%3E%3C/svg%3E") center/80px 80px; }
+    .visual-medusa { background: radial-gradient(ellipse 60% 80% at 70% 30%, #0d2a35 0%, transparent 60%), radial-gradient(ellipse 80% 40% at 20% 80%, #1a3a4a 0%, transparent 60%), linear-gradient(145deg, #061520 0%, #0f2d3e 50%, #020a10 100%); }
+    .visual-medusa::after { content:''; position:absolute; inset:0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='25' fill='none' stroke='%2346b4c8' stroke-width='.5' stroke-opacity='.15'/%3E%3Ccircle cx='30' cy='30' r='10' fill='none' stroke='%2346b4c8' stroke-width='.5' stroke-opacity='.1'/%3E%3C/svg%3E") center/60px 60px; }
+
+    .featured-card .card-overlay { position:absolute; inset:0; background: linear-gradient(to top, rgba(10,6,2,.95) 0%, rgba(10,6,2,.3) 55%, transparent 100%); display:flex; flex-direction:column; justify-content:flex-end; padding: 2.2rem 2.4rem; }
+    .card-badge { display:inline-block; font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .3em; color: var(--gold); border: 1px solid var(--gold); padding: .3rem .8rem; margin-bottom: 1rem; width: fit-content; }
+    .featured-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 2.1rem; color: #fff; line-height: 1.1; margin-bottom: .4rem; }
+    .featured-card .sub { font-size: .72rem; letter-spacing: .1em; color: var(--gold-light); margin-bottom: .8rem; }
+    .featured-card p { font-size: .82rem; line-height: 1.7; color: rgba(255,255,255,.6); max-width: 420px; }
+    .card-perks { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .perk-tag { font-size: .62rem; letter-spacing: .1em; padding: .28rem .7rem; border: 1px solid rgba(201,168,76,.3); color: rgba(201,168,76,.8); border-radius: 1px; }
+
+    /* Card action bar: phone + social + booking */
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; margin-top: 1.1rem; }
+    .card-phone, .card-ig, .card-book { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; letter-spacing: .05em; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+    .card-phone:hover, .card-ig:hover { color: var(--gold-light); }
+    .card-book { background: var(--gold); color: var(--deep); padding: .32rem .85rem; border-radius: 1px; font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .18em; transition: background .2s, color .2s; }
+    .card-book:hover { background: var(--gold-light); }
+    .card-book-ghost { background: transparent; border: 1px solid rgba(201,168,76,.5); color: rgba(201,168,76,.9); padding: .32rem .85rem; border-radius: 1px; font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .18em; transition: all .2s; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+    .card-book-ghost:hover { background: rgba(201,168,76,.15); border-color: var(--gold); color: var(--gold-light); }
+    .card-sep { width: 1px; height: 14px; background: rgba(255,255,255,.15); }
+
+    /* GRID SECTIONS */
+    .grid-section { max-width: 1200px; margin: 5rem auto; padding: 0 2rem; }
+    .grid-section h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.2rem; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1.2rem; }
+    .grid-section h2::after { content:''; flex:1; height:1px; background:var(--border); }
+    .restaurant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; }
+
+    /* STANDARD CARDS */
+    .r-card { background: #fff; padding: 2.2rem 2rem 3.8rem; border-bottom: 3px solid transparent; transition: border-color .3s, transform .3s; position: relative; }
+    .r-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .r-card .r-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: rgba(201,168,76,.18); position: absolute; top: 1.2rem; right: 1.8rem; line-height: 1; }
+    .r-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: .25rem; }
+    .r-cat { font-size: .65rem; letter-spacing: .18em; color: var(--terracotta); text-transform: uppercase; margin-bottom: 1rem; display: block; }
+    .r-card p { font-size: .82rem; line-height: 1.75; color: #6a5640; margin-bottom: 1rem; }
+    .r-perks { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom: .9rem; }
+    .r-perk { font-size:.6rem; letter-spacing:.08em; padding:.22rem .6rem; background: var(--sand); color: #7a5a30; border-radius:1px; }
+    .r-phone { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; letter-spacing: .06em; color: #8a6a40; text-decoration: none; transition: color .2s; position: absolute; bottom: 1.4rem; left: 2rem; }
+    .r-phone:hover { color: var(--terracotta); }
+    .r-price { position:absolute; bottom:1.4rem; right:1.8rem; font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--gold); }
+
+    /* QUOTE STRIP */
+    .quote-strip { background: var(--deep); padding: 5rem 2rem; text-align: center; }
+    .quote-strip blockquote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 300; color: rgba(255,255,255,.75); max-width: 820px; margin: 0 auto 1.2rem; line-height: 1.5; }
+    .quote-strip cite { font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .25em; color: var(--gold); }
+
+    /* ROOFTOP/BAR SECTION */
+    .rooftop-section { background: linear-gradient(160deg, #080f14 0%, #0d1e28 40%, #0a1208 100%); padding: 5rem 2rem 5rem; }
+    .rooftop-inner { max-width: 1200px; margin: 0 auto; }
+    .rooftop-section .section-label { color: #5ecfe4; }
+    .rooftop-section h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); color: #fff; margin-bottom: .8rem; line-height: 1.2; }
+    .rooftop-section .intro-text { font-size: .9rem; line-height: 1.8; color: rgba(255,255,255,.45); max-width: 640px; margin-bottom: 3rem; }
+
+    .rooftop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5px; }
+    .rt-card { position: relative; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); padding: 2.4rem 2.2rem 2.8rem; transition: border-color .3s, transform .3s; }
+    .rt-card:hover { border-color: rgba(94,207,228,.25); transform: translateY(-4px); }
+
+    .rt-badge { display: inline-block; font-family: 'Cinzel', serif; font-size: .52rem; letter-spacing: .28em; color: #5ecfe4; border: 1px solid rgba(94,207,228,.3); padding: .28rem .75rem; margin-bottom: 1.1rem; }
+    .rt-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: #fff; margin-bottom: .3rem; }
+    .rt-sub { font-size: .7rem; letter-spacing: .1em; color: rgba(94,207,228,.7); margin-bottom: 1rem; display: block; }
+    .rt-card p { font-size: .82rem; line-height: 1.75; color: rgba(255,255,255,.5); margin-bottom: 1.2rem; }
+    .rt-perks { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+    .rt-perk { font-size: .6rem; letter-spacing: .08em; padding: .22rem .6rem; border: 1px solid rgba(94,207,228,.2); color: rgba(94,207,228,.7); border-radius: 1px; }
+    .rt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+    .rt-phone { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+    .rt-phone:hover { color: #5ecfe4; }
+    .rt-ig { display: inline-flex; align-items: center; gap: .35rem; font-size: .7rem; color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+    .rt-ig:hover { color: #5ecfe4; }
+    .rt-star { position: absolute; top: 1.8rem; right: 2rem; font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: rgba(94,207,228,.08); line-height: 1; }
+
+    /* VISUAL ACCENTS RT CARDS */
+    .rt-card-jungle { border-top: 2px solid rgba(94,207,228,.3); }
+    .rt-card-riad { border-top: 2px solid rgba(201,168,76,.3); }
+    .rt-card-riad .rt-badge { color: var(--gold); border-color: rgba(201,168,76,.3); }
+    .rt-card-riad .rt-sub { color: var(--gold-light); opacity: .7; }
+    .rt-card-riad .rt-perk { border-color: rgba(201,168,76,.2); color: rgba(201,168,76,.7); }
+    .rt-card-riad .rt-phone:hover, .rt-card-riad .rt-ig:hover { color: var(--gold-light); }
+    .rt-card-riad .rt-star { color: rgba(201,168,76,.08); }
+
+    /* FOOTER */
+    footer { background: var(--deep); border-top: 1px solid var(--border); padding: 3rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-brand { font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .25em; color: var(--gold); }
+    .footer-copy { font-size: .68rem; color: rgba(255,255,255,.25); letter-spacing: .08em; }
+    .footer-links { display:flex; gap:1.5rem; list-style:none; }
+    .footer-links a { font-size:.65rem; letter-spacing:.12em; color:rgba(255,255,255,.3); text-decoration:none; transition:color .2s; }
+    .footer-links a:hover { color:var(--gold); }
+
+    @media (max-width:700px) {
+      nav { padding: 0 1.2rem; } .nav-links { display:none; }
+      .featured-grid { grid-template-columns:1fr; } .featured-card { aspect-ratio: 3/2; }
+      footer { flex-direction:column; align-items:flex-start; }
+      .rooftop-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HIDDEN SVG ICONS -->
+<svg style="display:none">
+  <symbol id="ph" viewBox="0 0 16 16" fill="none"><path d="M3 1h3l1.5 4-1.75 1.25a8.5 8.5 0 004 4L11 8.5l4 1.5v3a1 1 0 01-1 1C6.163 14 2 9.837 2 2a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="ig" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="4.5" r=".75" fill="currentColor"/></symbol>
+  <symbol id="cal" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M2 7h12M5 1v4M11 1v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5.2H18l-4.5 3.3 1.7 5.5L10 13l-5.2 3 1.7-5.5L2 7.2h5.6L10 2z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <p class="hero-eyebrow">Restaurantsfez.com &nbsp;·&nbsp; The Insider's Table</p>
+  <h1>Dining in <em>Fès</em></h1>
+  <p class="hero-sub">A Curated Guide to the Ancient City's Finest Tables</p>
+  <div class="hero-scroll">EXPLORE <span></span></div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Restaurants Fez</span>
+  <ul class="nav-links">
+    <li><a href="#signature">Signature</a></li>
+    <li><a href="#medina">Medina Dining</a></li>
+    <li><a href="#modern">Modern Tables</a></li>
+    <li><a href="#casual">Local Gems</a></li>
+    <li><a href="#rooftops">Rooftops & Bars</a></li>
+  </ul>
+</nav>
+
+<!-- INTRO -->
+<section class="intro">
+  <span class="section-label">The Culinary Capital of Morocco</span>
+  <h2>Where every meal carries centuries of tradition</h2>
+  <p>Long before Marrakech earned its glamour, Fès was the undisputed heart of Moroccan gastronomy. The ancient medina — a UNESCO World Heritage labyrinth — holds kitchens where family recipes have never been written down, passed mother to daughter across generations. Today, a remarkable dining scene has emerged: the old craft elevated by new ambition, world-class chefs drawn to Fès's extraordinary larder. This guide is your table at the best of it.</p>
+  <div class="divider">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1L11.5 6.5H17L12.5 10L14.5 16L9 12.5L3.5 16L5.5 10L1 6.5H6.5L9 1Z" stroke="#c9a84c" stroke-width=".8" fill="rgba(201,168,76,.15)"/></svg>
+  </div>
+</section>
+
+<!-- EDITOR'S SELECTION LABEL -->
+<div class="featured-label" id="signature">
+  <span class="section-label">Editor's Selection · Signature Experiences</span>
+</div>
+
+<!-- FEATURED HERO CARDS: GAYZA & MEDUSA -->
+<div class="featured-grid">
+
+  <!-- GAYZA -->
+  <div class="featured-card">
+    <div class="card-visual visual-gayza"></div>
+    <div class="card-overlay">
+      <span class="card-badge">Relais &amp; Châteaux · Michelin Key</span>
+      <h3>Gayza</h3>
+      <p class="sub">Riad Fès · Fès el-Bali Medina</p>
+      <p>Housed within the legendary Riad Fès — the medina's only Relais &amp; Châteaux and Michelin Key property — Gayza is where centuries of Fassi culinary tradition meet contemporary rigour. Chef Abida preserves recipes at risk of vanishing: quail pastilla, spiced sea bass, lamb in smoked onion jam. Seasonal produce from a dedicated local farm, Meilleur Ouvrier de France chef Michel Nave, and a rooftop bar overlooking the Atlas Mountains.</p>
+      <div class="card-perks">
+        <span class="perk-tag">Relais &amp; Châteaux</span>
+        <span class="perk-tag">Michelin Key</span>
+        <span class="perk-tag">Heritage Recipes</span>
+        <span class="perk-tag">Rooftop Bar</span>
+        <span class="perk-tag">Sommelier Wine List</span>
+        <span class="perk-tag">Private Dining</span>
+      </div>
+      <div class="card-actions">
+        <a class="card-phone" href="tel:+212535741206"><svg width="13" height="13"><use href="#ph"/></svg>+212 (0)5 35 74 12 06</a>
+        <span class="card-sep"></span>
+        <a class="card-ig" href="https://www.instagram.com/riadfes/" target="_blank"><svg width="13" height="13"><use href="#ig"/></svg>@riadfes</a>
+        <span class="card-sep"></span>
+        <a class="card-book" href="https://ib.guestonline.fr/instabook/bookings/mBQFdvp/selection" target="_blank"><svg width="11" height="11"><use href="#cal"/></svg>Réserver — GuestOnline</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDUSA -->
+  <div class="featured-card">
+    <div class="card-visual visual-medusa"></div>
+    <div class="card-overlay">
+      <span class="card-badge">Hôtel Sahrai · Italian Fine Dining</span>
+      <h3>Medusa</h3>
+      <p class="sub">Hôtel Sahrai · Dhar el-Mehraz</p>
+      <p>Perched on Hôtel Sahrai's dramatic hillside terrace with one of the most breathtaking panoramas of the ancient city, Medusa embodies contemporary Italian elegance in Fès. Wood-fired pizzas, handmade pasta, delicate risottos and signature creations by expert Italian chefs, with a celebrated cocktail programme and an infinity pool view that stops time at golden hour.</p>
+      <div class="card-perks">
+        <span class="perk-tag">360° Medina Views</span>
+        <span class="perk-tag">Rooftop Terrace</span>
+        <span class="perk-tag">Cocktail Programme</span>
+        <span class="perk-tag">Italian Fine Dining</span>
+        <span class="perk-tag">Sunset Dining</span>
+        <span class="perk-tag">Design Hotel</span>
+      </div>
+      <div class="card-actions">
+        <a class="card-phone" href="tel:+212535940332"><svg width="13" height="13"><use href="#ph"/></svg>+212 (0)535 94 03 32</a>
+        <span class="card-sep"></span>
+        <a class="card-ig" href="https://www.instagram.com/medusarestaurantfez/" target="_blank"><svg width="13" height="13"><use href="#ig"/></svg>@medusarestaurantfez</a>
+        <span class="card-sep"></span>
+        <a class="card-book" href="https://hotelsahrai.com/en/restaurant-and-bar.html" target="_blank"><svg width="11" height="11"><use href="#cal"/></svg>Réserver</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- QUOTE STRIP -->
+<div class="quote-strip">
+  <blockquote>"When a Moroccan is asked which city best represents the nation's cuisine, the answer is almost always Fès — and the kitchens of its ancient medina remain the truest proof of that claim."</blockquote>
+  <cite>Sun-Trails · Culinary Travel</cite>
+</div>
+
+<!-- MEDINA DINING -->
+<section class="grid-section" id="medina">
+  <h2><span class="section-label" style="font-size:.55rem;margin:0">Medina Dining</span></h2>
+  <div class="restaurant-grid">
+
+    <div class="r-card">
+      <span class="r-num">01</span>
+      <h4>L'Amaraz · Hôtel Sahrai</h4>
+      <span class="r-cat">Gastronomie Marocaine · Dîner</span>
+      <p>Amaraz est le restaurant marocain de l'Hôtel Sahrai. Sous les poutraisons de la vaste salle, des claustras en bois créent une intimité douce sans fermer l'espace sur lui-même. Un luthiste accompagne le repas de mélodies orientales envoûtantes. La carte célèbre les grands classiques fassis — harira, pastilla, tagines, mechoui — avec un soin d'exécution digne d'une grande maison. Pour le petit-déjeuner, Amaraz déploie un buffet généreux de spécialités marocaines et européennes.</p>
+      <div class="r-perks">
+        <span class="r-perk">Gastronomie Fassi</span>
+        <span class="r-perk">Luthiste en salle</span>
+        <span class="r-perk">Buffet Petit-déjeuner</span>
+        <span class="r-perk">Brunch Dominical</span>
+        <span class="r-perk">Hôtel 5★</span>
+      </div>
+      <a class="r-phone" href="tel:+212535940332"><svg width="13" height="13"><use href="#ph"/></svg>+212 (0)535 94 03 32</a>
+      <span class="r-price">from 200 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">02</span>
+      <h4>Dar Roumana</h4>
+      <span class="r-cat">Moroccan Fusion · Fine Dining</span>
+      <p>The restaurant that put Fès on the international fine-dining map. Founded by a chef trained across Michelin-starred kitchens in the UK and Australia, Dar Roumana continues to dazzle with daily prix fixe menus inside a beautifully restored Fassi guesthouse. Complimentary porter service from your riad on request.</p>
+      <div class="r-perks">
+        <span class="r-perk">Prix Fixe Menu</span>
+        <span class="r-perk">Michelin-Trained Chef</span>
+        <span class="r-perk">Medina Porter Service</span>
+        <span class="r-perk">Reservations Essential</span>
+      </div>
+      <a class="r-phone" href="tel:+212535741637"><svg width="13" height="13"><use href="#ph"/></svg>+212 5357-41637</a>
+      <span class="r-price">from 300 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">03</span>
+      <h4>L'Amandier · Palais Faraj</h4>
+      <span class="r-cat">Moroccan · Mediterranean · Gastronomic</span>
+      <p>Perched on a dizzying terrace above Fès el-Bali, this gastronomic restaurant weaves together Arab, Berber and Sephardic Jewish culinary traditions. The wine list — curated by the hotel's sommelier from Morocco's finest vineyards — is exemplary. The Moroccan tasting menu is outstanding.</p>
+      <div class="r-perks">
+        <span class="r-perk">Palace Setting</span>
+        <span class="r-perk">Panoramic Terrace</span>
+        <span class="r-perk">Curated Wine List</span>
+        <span class="r-perk">Fassi Tasting Menu</span>
+      </div>
+      <a class="r-phone" href="tel:+212535635356"><svg width="13" height="13"><use href="#ph"/></svg>+212 535 63 53 56</a>
+      <span class="r-price">from 350 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">04</span>
+      <h4>Darori</h4>
+      <span class="r-cat">Traditional Fassi · Banquet Dining</span>
+      <p>A celebration of Fassi staples — beef and prune tagine, pigeon pastilla, slow-roasted mechoui — in a room of antique zellij, carved plaster and saffron carpets. Banquet-style dining with live music, and a guided escort from your riad available on request.</p>
+      <div class="r-perks">
+        <span class="r-perk">Live Music</span>
+        <span class="r-perk">Banquet Style</span>
+        <span class="r-perk">Zellij Interior</span>
+        <span class="r-perk">Guided Escort</span>
+      </div>
+      <a class="r-phone" href="tel:+212618453738"><svg width="13" height="13"><use href="#ph"/></svg>+212 618 45 37 38</a>
+      <span class="r-price">from 250 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">05</span>
+      <h4>Dar Hammad</h4>
+      <span class="r-cat">Moroccan · Rooftop</span>
+      <p>A beloved rooftop on Rue Talaa Sghira with sweeping views across the medina's terracotta skyline. Chicken pastilla, beef couscous and classic tagines arrive in generous portions. One of the best vantage points in all of Fès el-Bali, with consistently warm service.</p>
+      <div class="r-perks">
+        <span class="r-perk">Rooftop Views</span>
+        <span class="r-perk">Authentic Tagines</span>
+        <span class="r-perk">Chicken Pastilla</span>
+        <span class="r-perk">Medina Panorama</span>
+      </div>
+      <a class="r-phone" href="tel:+212636520745"><svg width="13" height="13"><use href="#ph"/></svg>+212 636 52 07 45</a>
+      <span class="r-price">from 120 MAD</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODERN TABLES -->
+<section class="grid-section" id="modern">
+  <h2><span class="section-label" style="font-size:.55rem;margin:0">Modern Tables</span></h2>
+  <div class="restaurant-grid">
+
+    <div class="r-card">
+      <span class="r-num">06</span>
+      <h4>Nur</h4>
+      <span class="r-cat">Moroccan Avant-Garde · World's 50 Best</span>
+      <p>Chef Najat Kaanache — a former Gordon Ramsay collaborator, Spanish-born of Moroccan origins — opened Nur in 2017 and earned a place on the World's 50 Best Restaurants list within two years. Exclusively Moroccan wines pair with a deeply personal tasting menu celebrating the country's agricultural diversity.</p>
+      <div class="r-perks">
+        <span class="r-perk">World's 50 Best</span>
+        <span class="r-perk">Moroccan Wine Only</span>
+        <span class="r-perk">Tasting Menu</span>
+        <span class="r-perk">Chef's Table</span>
+      </div>
+      <a class="r-phone" href="tel:+212666533563"><svg width="13" height="13"><use href="#ph"/></svg>+212 666 53 35 63</a>
+      <span class="r-price">from 600 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">07</span>
+      <h4>Bistro Laaroussa</h4>
+      <span class="r-cat">Moroccan · Mediterranean · Bistro</span>
+      <p>Set within Riad Laaroussa, this chic bistro is ideal when you crave something beyond the tagine. A rooftop terrace and fireplace dining room frame a menu of fresh Moroccan and Mediterranean dishes — pan-seared fish, seasonal produce, and excellent chardonnay from nearby Meknès vineyards.</p>
+      <div class="r-perks">
+        <span class="r-perk">Roof Terrace</span>
+        <span class="r-perk">Fresh Local Produce</span>
+        <span class="r-perk">Moroccan Wine</span>
+        <span class="r-perk">Weekend Brunch</span>
+      </div>
+      <a class="r-phone" href="tel:+212674187639"><svg width="13" height="13"><use href="#ph"/></svg>+212 674 18 76 39</a>
+      <span class="r-price">from 180 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">08</span>
+      <h4>Fez Café · Jardin des Biehn</h4>
+      <span class="r-cat">Franco-Moroccan · Garden</span>
+      <p>Hidden inside the Jardin des Biehn — a tranquil oasis in a former pasha's palace — this bistro changes its chalkboard menu daily, guided by the souk and the owners' organic garden. Saturday evenings bring live Arabo-Andalusian music and a generous prix fixe dinner. One of the few medina spots serving alcohol.</p>
+      <div class="r-perks">
+        <span class="r-perk">Secret Garden</span>
+        <span class="r-perk">Daily Changing Menu</span>
+        <span class="r-perk">Live Music Saturdays</span>
+        <span class="r-perk">Serves Alcohol</span>
+      </div>
+      <a class="r-phone" href="tel:+212535635031"><svg width="13" height="13"><use href="#ph"/></svg>+212 (0)535 635 031</a>
+      <span class="r-price">from 150 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">09</span>
+      <h4>The Ruined Garden</h4>
+      <span class="r-cat">Fassi Street Food · Alfresco</span>
+      <p>A National Geographic favourite occupying the romantic remains of a crumbling riad courtyard. Chef Nezha's team hand-rolls couscous every Friday — a rare sight. Fassi tapas, zaalouk and slow-cooked mechoui change with the seasons; bread-making and cooking classes available.</p>
+      <div class="r-perks">
+        <span class="r-perk">National Geographic Pick</span>
+        <span class="r-perk">Friday Couscous Rolling</span>
+        <span class="r-perk">Alfresco Courtyard</span>
+        <span class="r-perk">Cooking Classes</span>
+      </div>
+      <a class="r-phone" href="tel:+212649191410"><svg width="13" height="13"><use href="#ph"/></svg>+212 649 19 14 10</a>
+      <span class="r-price">from 95 MAD</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOCAL GEMS -->
+<section class="grid-section" id="casual">
+  <h2><span class="section-label" style="font-size:.55rem;margin:0">Local Gems</span></h2>
+  <div class="restaurant-grid">
+
+    <div class="r-card">
+      <span class="r-num">10</span>
+      <h4>Café Clock</h4>
+      <span class="r-cat">Fusion · Casual · Cultural Hub</span>
+      <p>A medina institution spread across multiple floors near Bab Boujloud. The legendary camel burger is a genuine Fès landmark. Evenings bring live music on the rooftop; days offer calligraphy, bread-making and cooking classes. A cross-cultural hub unlike anything else in the city.</p>
+      <div class="r-perks">
+        <span class="r-perk">Camel Burger</span>
+        <span class="r-perk">Rooftop Terrace</span>
+        <span class="r-perk">Live Music</span>
+        <span class="r-perk">Cooking Classes</span>
+      </div>
+      <a class="r-phone" href="tel:+212535637855"><svg width="13" height="13"><use href="#ph"/></svg>+212 (0)5356 37855</a>
+      <span class="r-price">from 80 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">11</span>
+      <h4>Dar Hatim</h4>
+      <span class="r-cat">Home Cooking · Traditional</span>
+      <p>A fourth-generation family home where Karima and her family welcome guests as personal friends. The lamb tagine — her mother's own recipe — is extraordinary. Reviewers consistently call this the best meal of their entire Morocco trip. Small, intimate, resolutely non-touristy.</p>
+      <div class="r-perks">
+        <span class="r-perk">Family-Run</span>
+        <span class="r-perk">4th-Generation Home</span>
+        <span class="r-perk">Lamb Tagine Specialist</span>
+        <span class="r-perk">Intimate Atmosphere</span>
+      </div>
+      <a class="r-phone" href="#"><svg width="13" height="13"><use href="#ph"/></svg>Reservation via your Riad</a>
+      <span class="r-price">from 220 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">12</span>
+      <h4>Fondouk Bazaar</h4>
+      <span class="r-cat">Fusion · Mediterranean · Vegetarian-Friendly</span>
+      <p>A creative, artsy medina hideaway pulling inspiration from Morocco, the Mediterranean and the Middle East. Tapas portions are excellent value; the Moroccan orange salad and Lebanese cheese cigars are standouts. One of the best vegetarian-friendly spots in Fès.</p>
+      <div class="r-perks">
+        <span class="r-perk">Mediterranean Tapas</span>
+        <span class="r-perk">Vegetarian Friendly</span>
+        <span class="r-perk">Affordable</span>
+        <span class="r-perk">Artsy Setting</span>
+      </div>
+      <a class="r-phone" href="#"><svg width="13" height="13"><use href="#ph"/></svg>Walk-in welcome</a>
+      <span class="r-price">from 85 MAD</span>
+    </div>
+
+    <div class="r-card">
+      <span class="r-num">13</span>
+      <h4>Restaurant Almandar</h4>
+      <span class="r-cat">Moroccan · Rooftop · All-Day</span>
+      <p>A welcoming rooftop near Bab R'cif serving honest Moroccan classics — tagines, pastilla, couscous — alongside casual bites. Complimentary small plates of olives, zaalouk and lentils arrive at the table. A reliable spot for lunch or early dinner, easily reached by taxi.</p>
+      <div class="r-perks">
+        <span class="r-perk">Rooftop Setting</span>
+        <span class="r-perk">Complimentary Mezze</span>
+        <span class="r-perk">All-Day Dining</span>
+        <span class="r-perk">Taxi Accessible</span>
+      </div>
+      <a class="r-phone" href="#"><svg width="13" height="13"><use href="#ph"/></svg>Ask your riad to book</a>
+      <span class="r-price">from 90 MAD</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROOFTOPS & BARS -->
+<section class="rooftop-section" id="rooftops">
+  <div class="rooftop-inner">
+    <span class="section-label">Où Boire un Verre</span>
+    <h2>Les Meilleurs Rooftops de Fès</h2>
+    <p class="intro-text">Au coucher du soleil, la médina se teinte d'ambre et d'or — et quelques adresses d'exception permettent de contempler ce spectacle depuis les hauteurs, verre à la main. Voici les rooftops incontournables de la ville.</p>
+
+    <div class="rooftop-grid">
+
+      <!-- JUNGLE BAR -->
+      <div class="rt-card rt-card-jungle">
+        <span class="rt-star">✦</span>
+        <span class="rt-badge">Meilleur Rooftop de Fès · Bar & Tapas</span>
+        <h4>Jungle Rooftop Bar</h4>
+        <span class="rt-sub">Hôtel Sahrai · Dhar el-Mehraz</span>
+        <p>Perché au sommet de la colline de l'Hôtel Sahrai, le Jungle Bar est sans conteste le rooftop le plus festif et le plus spectaculaire de Fès. Son intérieur luxuriant — vert tropical, or, lianes et cage dorée — contraste magnifiquement avec la vue à couper le souffle sur la médina millénaire. Un DJ résident anime les soirées à partir de 20h ; la carte propose des tapas libanais, des cocktails signature, des sangrias maison et une sélection de champagnes et vins. L'endroit idéal pour célébrer ou simplement s'émerveiller au coucher du soleil.</p>
+        <div class="rt-perks">
+          <span class="rt-perk">Vue panoramique 360°</span>
+          <span class="rt-perk">DJ Résident</span>
+          <span class="rt-perk">Tapas Libanais</span>
+          <span class="rt-perk">Cocktails Signature</span>
+          <span class="rt-perk">Sangria Maison</span>
+          <span class="rt-perk">Champagne & Cigares</span>
+        </div>
+        <div class="rt-actions">
+          <a class="rt-phone" href="tel:+212535940332"><svg width="13" height="13"><use href="#ph"/></svg>+212 (0)535 94 03 32</a>
+          <a class="rt-ig" href="https://www.instagram.com/junglerestaurantfez/" target="_blank"><svg width="13" height="13"><use href="#ig"/></svg>@junglerestaurantfez</a>
+        </div>
+      </div>
+
+      <!-- ROOFTOP RIAD FES -->
+      <div class="rt-card rt-card-riad">
+        <span class="rt-star">✦</span>
+        <span class="rt-badge">Relais &amp; Châteaux · Rooftop Bar</span>
+        <h4>Gayza le Bar — Rooftop</h4>
+        <span class="rt-sub">Riad Fès · Fès el-Bali Medina</span>
+        <p>Au dernier étage du Riad Fès, le rooftop bar offre l'un des plus beaux panoramas de la médina : toits plats à perte de vue, coupole verte du mausolée de Moulay Idriss, minaret de la Qaraouiyine. Au son du ruissellement de l'eau et sous le parfum des orangers, la carte championed les vins locaux de Meknès — Château Roslane, Volubilis, Val d'Argan — ainsi qu'une sélection de cocktails raffinés. Tenue élégante requise après 19h. Une halte de prestige avant ou après le dîner au Gayza.</p>
+        <div class="rt-perks">
+          <span class="rt-perk">Vue Médina & Atlas</span>
+          <span class="rt-perk">Vins Marocains Premium</span>
+          <span class="rt-perk">Cocktails Signature</span>
+          <span class="rt-perk">Orange Trees Setting</span>
+          <span class="rt-perk">Relais &amp; Châteaux</span>
+          <span class="rt-perk">Tenue Élégante</span>
+        </div>
+        <div class="rt-actions">
+          <a class="rt-phone" href="tel:+212535741206"><svg width="13" height="13"><use href="#ph"/></svg>+212 (0)5 35 74 12 06</a>
+          <a class="rt-ig" href="https://www.instagram.com/riadfes/" target="_blank"><svg width="13" height="13"><use href="#ig"/></svg>@riadfes</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Restaurants Fez</span>
+  <ul class="footer-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Submit a Restaurant</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Privacy</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 restaurantsfez.com · All rights reserved</span>
+</footer>
+
+</body>
+</html>
